@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Record, edit, and save multilingual transcripts.">
+  <meta name="theme-color" content="#f2f5f2">
+  <title>Studio · Bol</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1M12 18v4m-3 0h6"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+    <symbol id="speaker" viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Zm4 4a4 4 0 0 1 0 6m3-9a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9Zm0 0v6h6M8 13h8m-8 4h6"/></symbol>
+    <symbol id="history-icon" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2.35 6.65M4 6v5h5m3-3v4l3 2"/></symbol>
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m14 6 4 4M5 15 16 4l4 4L9 19l-5 1z"/></symbol>
+    <symbol id="trash" viewBox="0 0 24 24"><path d="M4 7h16m-10 4v6m4-6v6M9 7V4h6v3m-9 0 1 13h10l1-13"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v2"/></symbol>
+  </svg>
+
+  <div class="app-shell">
+    <header class="sidebar">
+      <a class="brand" href="#studio" aria-label="Bol home">
+        <img src="/mark.svg" width="32" height="32" alt="">
+        <span>Bol</span>
+      </a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#studio" aria-current="page"><svg aria-hidden="true"><use href="#mic"/></svg>Studio</a>
+        <a href="#history"><svg aria-hidden="true"><use href="#history-icon"/></svg>History</a>
+      </nav>
+    </header>
+
+    <main class="workspace">
+      <section id="studio" aria-labelledby="studio-title">
+        <header class="view-heading">
+          <h1 id="studio-title" tabindex="-1">Studio</h1>
+          <p>Record in Hindi, English, or both, then edit and save your transcript.</p>
+        </header>
+
+        <div class="studio-workspace">
+          <section class="capture" aria-label="Recording controls">
+            <div class="capture-language">
+              <label for="mode">Speech language</label>
+              <div class="select-wrap">
+                <svg aria-hidden="true"><use href="#globe"/></svg>
+                <select id="mode">
+                  <option value="hinglish">Hindi + English</option>
+                  <option value="english">English</option>
+                  <option value="auto">Auto-detect</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="capture-signal">
+              <div class="wave" id="wave" aria-hidden="true">
+                <i style="--amplitude:.14"></i><i style="--amplitude:.20"></i><i style="--amplitude:.32"></i>
+                <i style="--amplitude:.48"></i><i style="--amplitude:.28"></i><i style="--amplitude:.58"></i>
+                <i style="--amplitude:.78"></i><i style="--amplitude:.53"></i><i style="--amplitude:.90"></i>
+                <i style="--amplitude:.69"></i><i style="--amplitude:1"></i><i style="--amplitude:.64"></i>
+                <i style="--amplitude:.80"></i><i style="--amplitude:.48"></i><i style="--amplitude:.64"></i>
+                <i style="--amplitude:.39"></i><i style="--amplitude:.52"></i><i style="--amplitude:.36"></i>
+                <i style="--amplitude:.26"></i><i style="--amplitude:.20"></i><i style="--amplitude:.14"></i>
+              </div>
+              <div class="capture-clock">
+                <span class="status" id="status" data-state="idle" role="status"><span aria-hidden="true"></span><b>Ready</b></span>
+                <span id="timer" class="timer">00:00</span>
+              </div>
+            </div>
+
+            <button type="button" id="record" class="button record-button">
+              <svg aria-hidden="true"><use href="#mic"/></svg><span>Start recording</span>
+            </button>
+          </section>
+
+          <section class="editor" aria-labelledby="transcript-title">
+            <header class="editor-heading">
+              <h2 id="transcript-title">Transcript</h2>
+              <div class="tools">
+                <button type="button" class="icon-button editor-tool" id="copy-button" title="Copy text" aria-label="Copy text" disabled>
+                  <svg aria-hidden="true"><use href="#copy"/></svg><span>Copy</span>
+                </button>
+                <button type="button" class="icon-button editor-tool" id="speak-button" title="Read aloud" aria-label="Read aloud" aria-pressed="false" disabled>
+                  <svg aria-hidden="true"><use href="#speaker"/></svg><span>Read aloud</span>
+                </button>
+              </div>
+            </header>
+
+            <textarea id="draft" aria-label="Transcript text" placeholder="Start recording or type here…" maxlength="12000" spellcheck="false" dir="auto"></textarea>
+
+            <footer class="editor-footer">
+              <span id="word-count">0 words</span>
+              <div class="tools">
+                <button type="button" id="clear" class="button quiet" disabled>Clear</button>
+                <button type="button" id="save" class="button primary" disabled>Save transcript</button>
+              </div>
+            </footer>
+          </section>
+        </div>
+
+        <div class="studio-notes">
+          <p><svg aria-hidden="true"><use href="#lock"/></svg> Only saved text is stored. Recordings are limited to 60 seconds.</p>
+          <div class="studio-result">
+            <p class="feedback" id="studio-feedback" role="status" hidden></p>
+            <a href="#history" id="view-saved" hidden>View history</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="history" aria-labelledby="history-title" hidden>
+        <header class="view-heading history-heading">
+          <div>
+            <h1 id="history-title" tabindex="-1">History</h1>
+            <p>Review and edit your saved transcripts.</p>
+          </div>
+          <label class="search-box">
+            <svg aria-hidden="true"><use href="#search"/></svg>
+            <input id="search-input" type="search" aria-label="Search transcripts" placeholder="Search transcripts" maxlength="100">
+          </label>
+        </header>
+
+        <div class="library">
+          <div class="library-columns" aria-hidden="true">
+            <span>Transcript</span><span>Language</span><span>Date saved</span><span>Actions</span>
+          </div>
+          <div id="history-list" aria-busy="true">
+            <p class="history-message">Loading history…</p>
+          </div>
+        </div>
+        <div id="pagination" class="pagination" aria-label="Transcript pages" hidden>
+          <button type="button" id="previous" class="button secondary">Previous</button>
+          <button type="button" id="next" class="button secondary">Next</button>
+        </div>
+        <p class="feedback history-feedback" id="history-feedback" role="status" hidden></p>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="edit-dialog" aria-labelledby="edit-heading">
+    <form id="edit-form">
+      <header class="dialog-heading">
+        <h2 id="edit-heading">Edit transcript</h2>
+        <button type="button" class="icon-button" data-close title="Close" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button>
+      </header>
+      <label for="edit-title">Title</label>
+      <input type="text" id="edit-title" maxlength="100" dir="auto" required>
+      <label for="edit-body">Transcript</label>
+      <textarea id="edit-body" maxlength="12000" dir="auto" required></textarea>
+      <p class="feedback" id="edit-feedback" role="status" hidden></p>
+      <footer class="dialog-actions">
+        <button type="button" class="button secondary" data-close>Cancel</button>
+        <button type="submit" class="button primary">Save changes</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog id="delete-dialog" aria-labelledby="delete-heading" aria-describedby="delete-message">
+    <form id="delete-form">
+      <header class="dialog-heading"><h2 id="delete-heading">Delete transcript?</h2></header>
+      <p id="delete-message"></p>
+      <p class="feedback" id="delete-feedback" role="status" hidden></p>
+      <footer class="dialog-actions">
+        <button type="button" class="button secondary" data-close autofocus>Cancel</button>
+        <button type="submit" class="button danger">Delete transcript</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <template id="empty-history">
+    <div class="empty-history">
+      <span class="empty-icon"><svg aria-hidden="true"><use href="#doc"/></svg></span>
+      <h2>No saved transcripts yet</h2>
+      <p>Record or type a transcript in Studio and save it here.</p>
+      <a class="button secondary" href="#studio">Open Studio</a>
+    </div>
+  </template>
+
+  <template id="history-row">
+    <article class="history-row">
+      <div class="row-name">
+        <span class="row-icon"><svg aria-hidden="true"><use href="#doc"/></svg></span>
+        <div class="row-text"><button type="button" class="row-title"></button><p dir="auto"></p></div>
+      </div>
+      <span class="mode-tag"></span>
+      <time></time>
+      <div class="tools">
+        <button type="button" class="icon-button edit-row" title="Edit transcript" aria-label="Edit transcript"><svg aria-hidden="true"><use href="#edit"/></svg></button>
+        <button type="button" class="icon-button delete-row" title="Delete transcript" aria-label="Delete transcript"><svg aria-hidden="true"><use href="#trash"/></svg></button>
+      </div>
+    </article>
+  </template>
+</body>
+</html>

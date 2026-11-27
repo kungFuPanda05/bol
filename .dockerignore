@@ -1,0 +1,12 @@
+*
+!package.json
+!package-lock.json
+!src/
+!src/**
+!public/
+!public/**
+!scripts/
+!scripts/prefetch-models.js
+**/.env*
+**/.models
+**/.DS_Store
