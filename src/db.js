@@ -5,11 +5,12 @@ export const pageSize = 12;
 
 export async function openDatabase() {
   const pool = mysql.createPool({
-    host: process.env.DB_HOST || '127.0.0.1',
-    port: Number(process.env.DB_PORT || 3307),
-    database: process.env.DB_NAME || 'bol',
-    user: process.env.DB_USER || 'bol',
-    password: process.env.DB_PASSWORD || 'bol_local_dev',
+    host: process.env.DB_HOST || process.env.MYSQL_ADDON_HOST || '127.0.0.1',
+    port: Number(process.env.DB_PORT || process.env.MYSQL_ADDON_PORT || 3307),
+    database: process.env.DB_NAME || process.env.MYSQL_ADDON_DB || 'bol',
+    user: process.env.DB_USER || process.env.MYSQL_ADDON_USER || 'bol',
+    password: process.env.DB_PASSWORD || process.env.MYSQL_ADDON_PASSWORD || 'bol_local_dev',
+    ssl: process.env.DB_TLS === 'true' ? { rejectUnauthorized: true, verifyIdentity: true } : undefined,
     charset: 'utf8mb4',
     timezone: 'Z',
     connectionLimit: 5,

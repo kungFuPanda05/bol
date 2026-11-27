@@ -51,6 +51,8 @@ Set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD` for a MySQL 8.
 
 For cloud hosting outside Docker, run the Node process behind HTTPS on a host that supports WebSocket upgrades. Set `HOST=0.0.0.0`, `SECURE_COOKIES=true`, and the hosted database settings. A writable or prepopulated model cache saves a download after restarts.
 
+For a TLS-enabled MySQL endpoint, set `DB_TLS=true`. Bol also reads Clever Cloud’s linked MySQL add-on settings when the corresponding `DB_*` values are unset.
+
 ## Speech models
 
 - [Oriserve Whisper-Hindi2Hinglish-Swift](https://huggingface.co/Oriserve/Whisper-Hindi2Hinglish-Swift), using the [ONNX conversion](https://huggingface.co/di12355/whisper-hinglish-swift-onnx).
